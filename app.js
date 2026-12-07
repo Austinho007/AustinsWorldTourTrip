@@ -62,9 +62,10 @@
   // ---- Map ----
   if (window.L) {
     const map = L.map("map", { worldCopyJump: true, scrollWheelZoom: false });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-      maxZoom: 18,
+    // Standard OpenStreetMap tiles: no API key needed. The attribution must stay visible.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
     }).addTo(map);
 
     // Start in Sydney, then each leg's stops in order, then home.
@@ -85,9 +86,9 @@
       L.polyline([pts[i - 1], pts[i]], { color: route[i].colour, weight: 3, opacity: .8, dashArray: "6 6" }).addTo(map);
     }
     route.forEach((s, i) => {
-      if (i === route.length - 1) return; // final Sydney is the same as the start
+      const label = i === 0 ? "<br>Start" : i === route.length - 1 ? "<br>🏁 Finish" : `<br>${s.leg.flag} ${s.leg.country}`;
       L.circleMarker(pts[i], { radius: 6, color: "#fff", weight: 2, fillColor: s.colour, fillOpacity: 1 })
-        .bindPopup(`<strong>${s.name}</strong>${s.leg ? `<br>${s.leg.flag} ${s.leg.country}` : "<br>Start and finish"}`)
+        .bindPopup(`<strong>${s.name}</strong>${label}`)
         .addTo(map);
     });
     map.fitBounds(L.latLngBounds(pts), { padding: [20, 20] });
