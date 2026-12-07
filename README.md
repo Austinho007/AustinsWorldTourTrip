@@ -24,7 +24,7 @@ South Korea → India → Sri Lanka (Rickshaw Run) → Tanzania (Kilimanjaro, Za
 
 1. Open `data.js`.
 2. Find the day in the `DAYS` list. Each line is: `[date, country id, place, notes, tbc]`.
-3. Change the text. Remove `, true` at the end of a line when a plan is booked (this removes the **TBC** tag).
+3. Change the text. Remove `, true` at the end of a line when a plan is fixed (this removes the **TBC** tag).
 4. Commit and push.
 
 ## How to view it
@@ -32,4 +32,4 @@ South Korea → India → Sri Lanka (Rickshaw Run) → Tanzania (Kilimanjaro, Za
 - Open `index.html` in a web browser, or
 - Turn on GitHub Pages: **Settings → Pages → Branch: `main` / root → Save**.
 
-Booking references, ticket numbers, PINs, phone numbers and costs are not on the site on purpose.
+This site is for family and friends. It shows places and plans only. Accommodation, transport, booking details and costs are not on the site on purpose. Keep them in the private trip planner sheet.
