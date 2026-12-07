@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Austin's World Tour 2026–27</title>
+  <meta name="description" content="Austin's 109-day trip around the world: South Korea, India, Sri Lanka, Tanzania, Egypt, Jordan, the USA and Mexico.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a href="#now">Now</a>
+      <a href="#route">Route</a>
+      <a href="#legs">Countries</a>
+      <a href="#itinerary">Day by day</a>
+    </nav>
+    <div class="hero-inner">
+      <p class="eyebrow">1 Dec 2026 – 19 Mar 2027</p>
+      <h1>Austin's World Tour</h1>
+      <p class="lede">Sydney to Sydney, the long way round.</p>
+      <ul class="stats" id="stats"></ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="now" class="section">
+      <h2>Where is Austin now?</h2>
+      <div class="now-card" id="now-card"></div>
+      <div class="progress" aria-label="Trip progress">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="progress-label" id="progress-label"></p>
+    </section>
+
+    <section id="route" class="section">
+      <h2>The route</h2>
+      <div id="map" role="img" aria-label="Map of the trip route"></div>
+    </section>
+
+    <section id="legs" class="section">
+      <h2>The countries</h2>
+      <div class="legs" id="legs-grid"></div>
+    </section>
+
+    <section id="itinerary" class="section">
+      <h2>Day by day</h2>
+      <div class="filters" id="filters"></div>
+      <ol class="days" id="days"></ol>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Plans marked <span class="tag tbc">TBC</span> are not booked yet and can change.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
